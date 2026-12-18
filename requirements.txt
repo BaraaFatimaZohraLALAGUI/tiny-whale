@@ -1,0 +1,10 @@
+bacpipe
+torch 
+onnx 
+onnx2tf 
+tensorflow
+librosa
+soundfile
+scikit-learn
+matplotlib
+datasets
