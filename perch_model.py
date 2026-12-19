@@ -39,6 +39,7 @@ def _embed_sample(sample, embedder):
 
 
 def build_perch_embeddings(dataset, model_name="perch_v2"):
+    bacpipe.ensure_models_exist(model_names=[model_name])
     embedder = bacpipe.Embedder(model_name=model_name)
     X, y = [], []
 
