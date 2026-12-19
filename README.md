@@ -1,8 +1,8 @@
 # tiny-whale
-exploring bioacoustic computing: A classification model for mammals in the marine life
-- I use data that is publically available in hugging face (Watkins Marine Mammal Sound dataset)
-- first I save the metadata about each audio file there's in the dataset, such as sampling rate, number of channels, suration, root mean square .. etc
-- I then calculate the short term fourrier transform for each sample to get information about frequency/time information specifically the magnitude 
-- I build a cnn model for classification: train on the data using contrastive learning, infere on the test set 
-- train perch v2 model from bacpipe library: infere on the test set 
-- compare the 2 results write a report about this small benchmark 
+Marine mammal sound classification (tinyML exploration).
+
+- Data: Watkins Marine Mammal Sound Database (`mastercoder1999/wmms-parquet`, Hugging Face), with provided train/test split.
+- Preprocessing: save per-clip metadata (sample rate, channels, duration, RMS, etc.); resample to 16 kHz, cut 5 s windows, compute log-magnitude STFT.
+- Tiny model: train a small PyTorch CNN on STFT windows (contrastive/open-set goal); evaluate on the test set.
+- Teacher baseline: embed audio with pretrained Perch v2 via `bacpipe` and run a linear probe on the test set.
+- Compare results and write a short report. 
